@@ -81,9 +81,9 @@ namespace WebBilling_Lahore_ReactCore.Controllers
                     BillingMonth = b.BillingMonth,
                     BillingYear = Convert.ToInt32(b.BillingYear),
                     Units = (decimal?)(b.SumUnitsImport ?? 0),
-                    Bill = (b.BillAmountInDueDate == null || b.BillAmountInDueDate == 0)
-                        ? (decimal?)(b.BillAmount ?? 0)
-                        : (decimal?)(b.BillAmountInDueDate ?? 0),
+                    Bill = (b.SIGNVALUE != null && b.SIGNVALUE.Trim().ToUpper() == "CR")
+                    ? (decimal?)(b.BillAmount ?? 0)
+                    : (decimal?)(b.BillAmountInDueDate ?? 0),
                 })
                 .ToListAsync();
 
