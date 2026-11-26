@@ -80,8 +80,8 @@ namespace WebBilling_Lahore_ReactCore.Controllers
                 {
                     BillingMonth = b.BillingMonth,
                     BillingYear = Convert.ToInt32(b.BillingYear),
-                    Units = (b.SumUnitsExport < 0)
-                        ? (decimal?)(b.SumUnitsImport ?? 0)
+                    Units = ((b.Difference2-b.DifferenceSolar) < 0)
+                        ? (decimal?)(b.Difference1 ?? 0)
                         : (decimal?)(b.TotalUnit ?? 0),
                     Bill = (b.SIGNVALUE != null && b.SIGNVALUE.Trim().ToUpper() == "CR")
                         ? (decimal?)(b.BillAmount ?? 0)
