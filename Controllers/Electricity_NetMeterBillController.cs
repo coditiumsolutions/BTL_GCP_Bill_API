@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebBilling_Lahore_ReactCore.Filters;
 using WebBilling_Lahore_ReactCore.Models;
 
 namespace WebBilling_Lahore_ReactCore.Controllers
@@ -25,6 +26,7 @@ namespace WebBilling_Lahore_ReactCore.Controllers
         // Kahin data na ho to 404 ki jagah 200 OK + { found = false } return hota hai,
         // taake browser console par koi 404 error na aaye aur frontend sirf 1 hi API call kare.
         [HttpGet]
+        [ValidateRecaptcha]
         public async Task<IActionResult> GetBill(string BTNo, string Project)
         {
             try

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebBilling_Lahore_ReactCore.Filters;
 using WebBilling_Lahore_ReactCore.Models;
 
 namespace WebBilling_Lahore_ReactCore.Controllers
@@ -23,6 +24,7 @@ namespace WebBilling_Lahore_ReactCore.Controllers
         }
 
         [HttpGet]
+        [ValidateRecaptcha]
         public async Task<IActionResult> GetLatestMaintenanceBill(string BTNo, string Project)
         {
             try

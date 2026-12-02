@@ -1,12 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WebBilling_Lahore_ReactCore.Models;
+using WebBilling_Lahore_ReactCore.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddHttpClient<IRecaptchaService, RecaptchaService>();
 
 // Swagger configuration
 builder.Services.AddSwaggerGen(options =>
