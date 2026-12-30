@@ -425,3 +425,4 @@ D:\Qasim\Project\API\Dotnet\BTL_GCP_Bill_API\obj\Release\net8.0\refint\WebBillin
 D:\Qasim\Project\API\Dotnet\BTL_GCP_Bill_API\obj\Release\net8.0\WebBilling_Lahore_ReactCore.pdb
 D:\Qasim\Project\API\Dotnet\BTL_GCP_Bill_API\obj\Release\net8.0\WebBilling_Lahore_ReactCore.genruntimeconfig.cache
 D:\Qasim\Project\API\Dotnet\BTL_GCP_Bill_API\obj\Release\net8.0\ref\WebBilling_Lahore_ReactCore.dll
+D:\Qasim\Project\API\Dotnet\BTL_GCP_Bill_API\bin\Release\net8.0\appsettings.Production.json

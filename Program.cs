@@ -1,9 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using WebBilling_Lahore_ReactCore.Filters;
 using WebBilling_Lahore_ReactCore.Models;
 using WebBilling_Lahore_ReactCore.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Local/production secret stays out of git. File is optional and gitignored.
+builder.Configuration.AddJsonFile("appsettings.Production.json", optional: true, reloadOnChange: true);
 
 // Add services
 builder.Services.AddControllers();
@@ -19,6 +23,7 @@ builder.Services.AddSwaggerGen(options =>
         Version = "v1",
         Description = "API for fetching and generating Bahria Town bills"
     });
+    options.OperationFilter<RecaptchaHeaderOperationFilter>();
 });
 
 // Database connection

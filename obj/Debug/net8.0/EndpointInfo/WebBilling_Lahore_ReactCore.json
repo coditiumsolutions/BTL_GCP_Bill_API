@@ -25,6 +25,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "X-Recaptcha-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -50,6 +58,14 @@
           {
             "name": "Project",
             "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Recaptcha-Token",
+            "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             }

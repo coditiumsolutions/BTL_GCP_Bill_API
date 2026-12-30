@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using WebBilling_Lahore_ReactCore.Services;
@@ -20,7 +22,22 @@ namespace WebBilling_Lahore_ReactCore.Filters
                 return;
             }
 
-            var token = tokenValues.First()!;
+            var token = tokenValues.First()!.Trim();
+
+            // Local Swagger testing: Development me configured secret key se bypass.
+            // Production par yeh path band hai; wahan Google captcha token zaroori hai.
+            var environment = context.HttpContext.RequestServices.GetRequiredService<IHostEnvironment>();
+            if (environment.IsDevelopment())
+            {
+                var configuration = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
+                var secretKey = configuration["Recaptcha:SecretKey"];
+                if (SecretsMatch(token, secretKey))
+                {
+                    await next();
+                    return;
+                }
+            }
+
             var isValid = await recaptchaService.VerifyTokenAsync(token);
 
             if (!isValid)
@@ -30,6 +47,19 @@ namespace WebBilling_Lahore_ReactCore.Filters
             }
 
             await next();
+        }
+
+        private static bool SecretsMatch(string provided, string? configured)
+        {
+            if (string.IsNullOrWhiteSpace(provided) || string.IsNullOrWhiteSpace(configured))
+                return false;
+
+            var providedBytes = Encoding.UTF8.GetBytes(provided);
+            var configuredBytes = Encoding.UTF8.GetBytes(configured);
+            if (providedBytes.Length != configuredBytes.Length)
+                return false;
+
+            return CryptographicOperations.FixedTimeEquals(providedBytes, configuredBytes);
         }
     }
 }
